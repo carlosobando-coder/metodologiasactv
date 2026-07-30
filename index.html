@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADEN University · Metodologías Activas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0a;
+    --bg-soft:#121212;
+    --ink:#f5f4f0;
+    --ink-dim:#a8a49c;
+    --gold:#e3b23c;
+    --gold-dim:#8a6c28;
+    --line:#242220;
+    --serif:'Fraunces', serif;
+    --sans:'Manrope', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{display:block;width:100%;height:100%;object-fit:cover;}
+
+  ::selection{background:var(--gold);color:#0a0a0a;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:#000000;
+    border-bottom:1px solid var(--line);
+  }
+  .nav-wrap{
+    max-width:1240px;margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 32px;
+  }
+  .logo{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:1.35rem;
+    letter-spacing:0.02em;
+    color:var(--ink);
+    display:inline-flex;
+    align-items:center;
+  }
+  .logo span{color:var(--gold);}
+  .logo img{
+    display:block;
+    width:auto;
+    height:32px;
+    object-fit:contain;
+  }
+  footer .logo img{height:28px;}
+  nav ul{
+    list-style:none;
+    display:flex;
+    gap:8px;
+  }
+  nav a{
+    display:inline-block;
+    font-family:var(--sans);
+    font-weight:700;
+    font-size:0.78rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:#ffffff;
+    padding:10px 16px;
+    border-radius:2px;
+    transition:background .25s ease, color .25s ease;
+  }
+  nav a:hover, nav a:focus-visible{
+    background:var(--gold);
+    color:#0a0a0a;
+    outline:none;
+  }
+  .nav-cta{
+    background:var(--gold);
+    color:#0a0a0a !important;
+    font-weight:800;
+    border-radius:2px;
+    padding:11px 20px !important;
+  }
+  .nav-cta:hover{background:#f4c85a;color:#0a0a0a !important;}
+  .burger{display:none;background:none;border:1px solid var(--ink);color:var(--ink);padding:8px 12px;font-size:1rem;border-radius:2px;}
+
+  /* ---------- GENERIC ---------- */
+  section{padding:120px 32px;}
+  .wrap{max-width:1240px;margin:0 auto;}
+  .eyebrow{
+    font-family:var(--sans);
+    font-weight:800;
+    font-size:0.72rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:flex;align-items:center;gap:12px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{content:'';width:28px;height:1px;background:var(--gold);}
+  h2{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(2rem, 4vw, 3.2rem);
+    line-height:1.08;
+    letter-spacing:-0.01em;
+    max-width:800px;
+  }
+  .lede{
+    font-size:1.05rem;
+    color:var(--ink-dim);
+    max-width:640px;
+    margin-top:20px;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    background:var(--gold);
+    color:#0a0a0a;
+    font-family:var(--sans);
+    font-weight:800;
+    font-size:0.82rem;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    padding:16px 30px;
+    border-radius:2px;
+    border:1px solid var(--gold);
+    cursor:pointer;
+    transition:transform .2s ease, background .2s ease, box-shadow .2s ease;
+    box-shadow:0 0 0 0 rgba(227,178,60,0.5);
+  }
+  .btn:hover{
+    background:#f4c85a;
+    transform:translateY(-2px);
+    box-shadow:0 8px 24px -6px rgba(227,178,60,0.55);
+  }
+  .btn.ghost{
+    background:transparent;
+    color:var(--ink);
+    border:1px solid var(--ink-dim);
+  }
+  .btn.ghost:hover{
+    background:var(--ink);
+    color:#0a0a0a;
+    border-color:var(--ink);
+    box-shadow:none;
+  }
+
+  /* ---------- HERO ---------- */
+  #hero{
+    padding:0;
+    min-height:100svh;
+    display:flex;align-items:center;
+    position:relative;
+    background:
+      linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.75) 65%, #0a0a0a 100%),
+      url('https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1800&auto=format&fit=crop') center/cover no-repeat;
+  }
+  .hero-inner{
+    max-width:1240px;margin:0 auto;width:100%;
+    padding:180px 32px 100px;
+  }
+  .hero-tag{
+    font-family:var(--sans);font-weight:800;font-size:0.75rem;
+    letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);
+    margin-bottom:24px;
+  }
+  h1{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(2.6rem, 6.5vw, 5.4rem);
+    line-height:1.02;
+    letter-spacing:-0.02em;
+    max-width:920px;
+  }
+  h1 em{font-style:italic;color:var(--gold);font-weight:500;}
+  .hero-sub{
+    margin-top:28px;
+    max-width:560px;
+    color:#d8d5cd;
+    font-size:1.08rem;
+  }
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:44px;}
+
+  .hero-stats{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    max-width:640px;margin-top:80px;
+    border-top:1px solid rgba(245,244,240,0.15);
+    padding-top:28px;gap:20px;
+  }
+  .hero-stats div b{
+    display:block;font-family:var(--serif);font-size:1.9rem;color:var(--ink);
+  }
+  .hero-stats div span{font-size:0.78rem;color:var(--ink-dim);letter-spacing:0.03em;}
+
+  /* ---------- MISION VISION ---------- */
+  #proposito{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .mv-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:1px;
+    background:var(--line);
+    margin-top:56px;
+    border:1px solid var(--line);
+  }
+  .mv-card{background:var(--bg-soft);padding:44px;}
+  .mv-card .num{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:1rem;margin-bottom:16px;display:block;}
+  .mv-card h3{font-family:var(--serif);font-weight:600;font-size:1.6rem;margin-bottom:16px;}
+  .mv-card p{color:var(--ink-dim);font-size:0.98rem;}
+
+  /* ---------- METODOLOGIAS ---------- */
+  .method-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:28px;
+    margin-top:56px;
+  }
+  .method-card{
+    background:var(--bg-soft);
+    border:1px solid var(--line);
+    overflow:hidden;
+    transition:border-color .25s ease;
+  }
+  .method-card:hover{border-color:var(--gold-dim);}
+  .method-img{height:230px;}
+  .method-body{padding:32px;}
+  .method-index{
+    font-family:var(--serif);font-style:italic;color:var(--gold);
+    font-size:0.95rem;margin-bottom:14px;display:block;
+  }
+  .method-body h3{font-family:var(--serif);font-weight:600;font-size:1.45rem;margin-bottom:14px;}
+  .method-body p{color:var(--ink-dim);font-size:0.95rem;margin-bottom:10px;}
+  .method-body p b{color:var(--ink);font-weight:700;}
+
+  /* ---------- ACTORES ---------- */
+  #actores{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .actor-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:28px;
+    margin-top:56px;
+  }
+  .actor-card{
+    background:var(--bg);
+    border:1px solid var(--line);
+    padding:36px;
+    position:relative;
+  }
+  .actor-card .role-tag{
+    display:inline-block;
+    font-size:0.7rem;font-weight:800;letter-spacing:0.15em;text-transform:uppercase;
+    color:#0a0a0a;background:var(--gold);
+    padding:5px 12px;border-radius:2px;margin-bottom:20px;
+  }
+  .actor-card h3{font-family:var(--serif);font-weight:600;font-size:1.5rem;margin-bottom:8px;}
+  .actor-card .subrole{color:var(--gold);font-size:0.9rem;font-weight:600;margin-bottom:20px;display:block;}
+  .actor-card ul{list-style:none;}
+  .actor-card li{
+    padding:12px 0;border-top:1px solid var(--line);
+    color:var(--ink-dim);font-size:0.92rem;
+    display:flex;gap:10px;
+  }
+  .actor-card li::before{content:'—';color:var(--gold);flex-shrink:0;}
+
+  /* ---------- ENFOQUES ---------- */
+  .enfoque-grid{
+    display:grid;grid-template-columns:1.1fr 1fr;gap:56px;
+    margin-top:56px;align-items:center;
+  }
+  .enfoque-img{height:460px;border:1px solid var(--line);}
+  .enfoque-list .item{padding:26px 0;border-top:1px solid var(--line);}
+  .enfoque-list .item:last-child{border-bottom:1px solid var(--line);}
+  .enfoque-list h3{font-family:var(--serif);font-weight:600;font-size:1.3rem;margin-bottom:10px;color:var(--gold);}
+  .enfoque-list p{color:var(--ink-dim);font-size:0.95rem;}
+
+  /* ---------- TECNICAS ---------- */
+  #tecnicas{background:var(--bg-soft);border-top:1px solid var(--line);}
+  .chain{
+    display:flex;align-items:stretch;gap:0;
+    margin-top:56px;flex-wrap:wrap;
+    border:1px solid var(--line);
+  }
+  .chain-step{
+    flex:1;min-width:220px;
+    padding:32px 28px;
+    position:relative;
+    background:var(--bg);
+  }
+  .chain-step:not(:last-child){border-right:1px solid var(--line);}
+  .chain-step .cs-label{font-size:0.7rem;font-weight:800;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:14px;}
+  .chain-step h4{font-family:var(--serif);font-size:1.15rem;font-weight:600;margin-bottom:10px;}
+  .chain-step p{font-size:0.88rem;color:var(--ink-dim);}
+  .chain-arrow{
+    display:flex;align-items:center;justify-content:center;
+    width:44px;color:var(--gold);font-size:1.4rem;
+    background:var(--bg-soft);
+  }
+  @media (max-width:700px){.chain-arrow{display:none;}}
+
+  .capsule{
+    margin-top:28px;
+    display:grid;grid-template-columns:1fr 1.1fr;
+    border:1px solid var(--line);
+    overflow:hidden;
+  }
+  .capsule-media{
+    position:relative;height:100%;min-height:320px;
+    background:#000;
+  }
+  .capsule-media iframe{
+    position:absolute;top:0;left:0;
+    width:100%;height:100%;
+    border:0;display:block;
+  }
+  .capsule-body{padding:44px;display:flex;flex-direction:column;justify-content:center;}
+  .capsule-body .eyebrow{margin-bottom:14px;}
+  .capsule-body h3{font-family:var(--serif);font-weight:600;font-size:1.7rem;margin-bottom:16px;}
+  .capsule-body p{color:var(--ink-dim);margin-bottom:10px;font-size:0.96rem;}
+  .capsule-body .meta{display:flex;gap:24px;margin-top:22px;}
+  .capsule-body .meta div span{display:block;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold);margin-bottom:4px;}
+  .capsule-body .meta div b{font-family:var(--serif);font-weight:600;font-size:1rem;}
+
+  /* ---------- CTA FINAL ---------- */
+  #cta-final{
+    text-align:center;
+    padding:140px 32px;
+    background:
+      linear-gradient(180deg, #0a0a0a 0%, rgba(0,0,0,0.7) 100%),
+      url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1800&auto=format&fit=crop') center/cover;
+    border-top:1px solid var(--line);
+  }
+  #cta-final h2{margin:0 auto 22px;}
+  #cta-final .lede{margin:0 auto 40px;}
+  .cta-actions{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;}
+
+  footer{
+    padding:56px 32px 40px;
+    border-top:1px solid var(--line);
+    background:#000;
+  }
+  .footer-wrap{
+    max-width:1240px;margin:0 auto;
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;
+  }
+  footer .logo{font-size:1.1rem;}
+  footer p{color:var(--ink-dim);font-size:0.82rem;}
+
+  @media (max-width:860px){
+    nav ul{display:none;}
+    .burger{display:inline-block;}
+    .mv-grid, .method-grid, .actor-grid, .enfoque-grid, .capsule{grid-template-columns:1fr;}
+    .enfoque-img{height:280px;order:-1;}
+    section{padding:80px 20px;}
+    .hero-inner{padding:150px 20px 70px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a href="#hero" class="logo"><img src="aden-logo.svg" alt="ADEN University"></a>
+    <nav id="navMenu">
+      <ul>
+        <li><a href="#proposito">Institución</a></li>
+        <li><a href="#metodologias">Metodologías</a></li>
+        <li><a href="#actores">Roles</a></li>
+        <li><a href="#enfoques">Enfoques</a></li>
+        <li><a href="#tecnicas" class="nav-cta">Recursos</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burgerBtn" aria-label="Abrir menú">☰</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-inner">
+      <div class="hero-tag">Identidad Institucional · Metodologías Activas</div>
+      <h1>Formamos líderes que <em>deciden</em>, no que memorizan.</h1>
+      <p class="hero-sub">Un modelo educativo práctico, global e innovador que transforma el aula en un espacio de decisión estratégica real.</p>
+      <div class="hero-actions">
+        <a href="#metodologias" class="btn">Ver metodologías</a>
+        <a href="#proposito" class="btn ghost">Conocer la institución</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>2</b><span>Metodologías activas núcleo</span></div>
+        <div><b>2</b><span>Enfoques teóricos integrados</span></div>
+        <div><b>360°</b><span>Aprendizaje en red</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROPOSITO -->
+  <section id="proposito">
+    <div class="wrap">
+      <div class="eyebrow">Propósito Institucional</div>
+      <h2>Misión y visión de ADEN University</h2>
+      <p class="lede">La base filosófica que orienta cada decisión pedagógica, cada caso analizado y cada simulación ejecutada en el aula.</p>
+
+      <div class="mv-grid">
+        <div class="mv-card">
+          <span class="num">Misión</span>
+          <h3>Formar líderes e impulsores del cambio</h3>
+          <p>Mediante un modelo educativo práctico, global e innovador que impacte directamente en la competitividad de las organizaciones.</p>
+        </div>
+        <div class="mv-card">
+          <span class="num">Visión</span>
+          <h3>Ser la red universitaria de negocios de referencia</h3>
+          <p>Reconocida internacionalmente por su excelencia académica, uso de tecnología aplicada y la alta empleabilidad de sus egresados.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METODOLOGIAS -->
+  <section id="metodologias">
+    <div class="wrap">
+      <div class="eyebrow">Metodologías Activas</div>
+      <h2>Dos conceptos fundamentales en el aula ADEN</h2>
+      <p class="lede">El conocimiento directivo se ejercita, no se memoriza. Estas dos metodologías sostienen la experiencia de aprendizaje.</p>
+
+      <div class="method-grid">
+        <article class="method-card">
+          <div class="method-img">
+            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=80&w=1200&auto=format&fit=crop" alt="Equipo analizando un caso de negocio en sala de reuniones">
+          </div>
+          <div class="method-body">
+            <span class="method-index">Método del Caso</span>
+            <h3>Case Method</h3>
+            <p><b>Concepto:</b> aprendizaje basado en el análisis de situaciones empresariales reales e interdisciplinarias.</p>
+            <p><b>Aplicación:</b> los estudiantes diagnostican problemas complejos, debaten alternativas estratégicas y toman decisiones fundamentadas en contextos de incertidumbre corporativa.</p>
+          </div>
+        </article>
+
+        <article class="method-card">
+          <div class="method-img">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop" alt="Simulador de negocio y dashboards de decisión">
+          </div>
+          <div class="method-body">
+            <span class="method-index">Experiential Learning</span>
+            <h3>Simuladores de negocio y gamificación</h3>
+            <p><b>Concepto:</b> entornos virtuales interactivos donde se ejercita la toma de decisiones directivas mediante la simulación de escenarios de mercado.</p>
+            <p><b>Aplicación:</b> permite la experimentación activa sin riesgos financieros reales, consolidando el aprendizaje mediante prueba, error y evaluación de resultados en tiempo real.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTORES -->
+  <section id="actores">
+    <div class="wrap">
+      <div class="eyebrow">Actores y Roles</div>
+      <h2>Proceso de enseñanza-aprendizaje</h2>
+      <p class="lede">Dos protagonistas, una misma construcción colaborativa del conocimiento directivo.</p>
+
+      <div class="actor-grid">
+        <div class="actor-card">
+          <span class="role-tag">Docente ADEN</span>
+          <h3>Facilitador y Mentor Experto</h3>
+          <span class="subrole">Guía sin imponer, retroalimenta sin frenar</span>
+          <ul>
+            <li>Diseña retos y escenarios prácticos vinculados al entorno empresarial actual.</li>
+            <li>Modera el debate socrático y orienta el pensamiento crítico sin imponer respuestas unívocas.</li>
+            <li>Retroalimenta de forma continua el desarrollo de competencias directivas.</li>
+          </ul>
+        </div>
+        <div class="actor-card">
+          <span class="role-tag">Estudiante</span>
+          <h3>Protagonista y Co-constructor</h3>
+          <span class="subrole">Experiencia propia, decisión estratégica</span>
+          <ul>
+            <li>Gestiona de forma autónoma su proceso de lectura e investigación previa.</li>
+            <li>Aporta su experiencia profesional para la resolución colaborativa de problemas.</li>
+            <li>Aplica la teoría a la práctica mediante la toma de decisiones estratégicas.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENFOQUES -->
+  <section id="enfoques">
+    <div class="wrap">
+      <div class="eyebrow">Enfoques de Aprendizaje</div>
+      <h2>Fundamentación teórica de la propuesta académica</h2>
+
+      <div class="enfoque-grid">
+        <div class="enfoque-img">
+          <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200&auto=format&fit=crop" alt="Red global de aprendizaje conectado">
+        </div>
+        <div class="enfoque-list">
+          <div class="item">
+            <h3>Constructivismo Social</h3>
+            <p>El conocimiento directivo no se memoriza, se construye en comunidad. Las aulas interactivas de ADEN fomentan el intercambio de vivencias profesionales entre docentes y ejecutivos, transformando el debate de casos en aprendizaje significativo.</p>
+          </div>
+          <div class="item">
+            <h3>Conectivismo Digital</h3>
+            <p>En un entorno globalizado, el aprendizaje sucede a través de redes de información y tecnología. ADEN integra plataformas virtuales, comunidades de aprendizaje y simuladores para que el estudiante aprenda a navegar, filtrar datos y decidir en red.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECNICAS -->
+  <section id="tecnicas">
+    <div class="wrap">
+      <div class="eyebrow">Técnicas Aplicadas</div>
+      <h2>Recursos gráficos y multimedia</h2>
+      <p class="lede">Organizador gráfico interactivo — la cadena de valor pedagógica de ADEN.</p>
+
+      <div class="chain">
+        <div class="chain-step">
+          <span class="cs-label">01 · Postulados ADEN</span>
+          <h4>Base institucional</h4>
+          <p>Misión global + formación práctica en negocios.</p>
+        </div>
+        <div class="chain-arrow">→</div>
+        <div class="chain-step">
+          <span class="cs-label">02 · Metodologías Activas</span>
+          <h4>Ejecución en el aula</h4>
+          <p>Análisis de casos + simuladores + debates socráticos.</p>
+        </div>
+        <div class="chain-arrow">→</div>
+        <div class="chain-step">
+          <span class="cs-label">03 · Resultado en el Aula</span>
+          <h4>Impacto directivo</h4>
+          <p>Líderes con pensamiento crítico, alta empleabilidad y capacidad directiva.</p>
+        </div>
+      </div>
+
+      <div class="capsule">
+        <div class="capsule-media">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/Fn7TE1gK8rE?rel=0&modestbranding=1&playsinline=1"
+            title="¡Somos ADEN, somos Comunidad!"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+            loading="lazy">
+          </iframe>
+        </div>
+        <div class="capsule-body">
+          <div class="eyebrow">Producción Multimedia</div>
+          <h3>"Transformando el Aula Ejecutiva: El Rol Docente en ADEN University"</h3>
+          <p>Micro-cápsula audiovisual interactiva dirigida al cuerpo docente para socializar las mejores prácticas en la facilitación de casos.</p>
+          <p>A modo de referencia institucional, el video incrustado presenta la propuesta educativa de ADEN University.</p>
+          <div class="meta">
+            <div><span>Formato</span><b>Video institucional</b></div>
+            <div><span>Fuente</span><b><a href="https://www.youtube.com/watch?v=Fn7TE1gK8rE" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Ver en YouTube ↗</a></b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section id="cta-final">
+    <div class="eyebrow" style="justify-content:center;">ADEN University</div>
+    <h2>Un modelo que se aprende decidiendo.</h2>
+    <p class="lede">Explora cómo el Método del Caso y los simuladores de negocio convierten cada clase en un ejercicio directivo real.</p>
+    <div class="cta-actions">
+      <a href="#metodologias" class="btn">Explorar metodologías</a>
+      <a href="#actores" class="btn ghost">Ver roles del aula</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-wrap">
+    <a href="#hero" class="logo"><img src="aden-logo.svg" alt="ADEN University"></a>
+    <p>Identidad Institucional y Metodologías Activas · Documento de referencia académica</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('burgerBtn').addEventListener('click', function(){
+    const menu = document.getElementById('navMenu');
+    menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+  });
+</script>
+
+</body>
+</html>
